@@ -1,0 +1,7 @@
+"0","# Prepare the data"
+"0","legendary_pokemon <- pokedex %>% "
+"0","  count(is_legendary) %>% "
+"0","  mutate(prop = n / sum(n))"
+"0",""
+"0","# Print the data frame"
+"0","legendary_pokemon"

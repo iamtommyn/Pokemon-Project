@@ -1,0 +1,6 @@
+"0","h1 <- hist(data$Attack[data$Type.1 == ""Fire""], breaks = 10, plot = FALSE)"
+"0","h2 <- hist(data$Attack[data$Type.1 == ""Water""], breaks = 10, plot = FALSE)"
+"0","h3 <- hist(data$Attack[data$Type.1 == ""Grass""], breaks = 10, plot = FALSE)"
+"0",""
+"0","# Overlay histograms"
+"0","plot(h1, col = ""red"", xlim = c(0, 200), xlab = ""Attack"", main = NULL)"

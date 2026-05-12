@@ -1,0 +1,55 @@
+"0","  scale_color_manual(values = type_colors)"
+"1","<ggproto object: Class ScaleDiscrete, Scale, gg>
+    aesthetics: colour
+    axis_order: function
+    break_info: function
+    break_positions: function
+    breaks: waiver
+    call: call
+    clone: function
+    dimension: function
+    drop: TRUE
+    expand: waiver
+    get_breaks: function
+    get_breaks_minor: function
+    get_labels: function
+    get_limits: function
+    get_transformation: function
+    guide: legend
+    is_discrete: function
+    is_empty: function
+    labels: waiver
+    limits: function
+    make_sec_title: function
+    make_title: function
+    map: function
+    map_df: function
+    n.breaks.cache: NULL
+    na.translate: TRUE
+    na.value: grey50
+    name: waiver
+    palette: function
+    palette.cache: NULL
+    position: left
+    range: environment
+    rescale: function
+    reset: function
+    train: function
+    train_df: function
+    transform: function
+    transform_df: function
+    super:  <ggproto object: Class ScaleDiscrete, Scale, gg>"
+"1",""
+"1","
+"
+"0","#This is a scatter plot of the total stats of Pokemon vs. Generations"
+"0","ggplot(data, aes(x = Generation, y = Total, color = Type.1)) +"
+"0","  geom_jitter(alpha = 0.5) +"
+"0","  labs(title = ""Total Stats Across Generations"","
+"0","       x = ""Generation"","
+"0","       y = ""Total Stats"","
+"0","       color = ""Pokemon Type"") +"
+"0","  theme_minimal() +"
+"0","  theme(legend.title = element_text(size = 12),"
+"0","        legend.text = element_text(size = 10)) +"
+"0","  guides(color = guide_legend(ncol = 2))  # Set legend to 2 columns"

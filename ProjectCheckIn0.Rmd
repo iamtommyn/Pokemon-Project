@@ -1,0 +1,37 @@
+---
+title: "Project Data Options"
+author: "ALL first and last group names here"
+date: "2024-09-08"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Your final project is a substantial part of your grade in this class. 
+We will have a series of check ins:
+
+- Project data selection
+- Exploratory data analysis
+- Model results OR Extended Visualization Poster draft
+
+This will culminate in a final presentation.
+
+For this project check in, complete the following for three candidate datasets. 
+I will then meet with you to collectively decide which one to pursue. 
+
+For each dataset write:
+ 
+- Where you got it. Include any applicable link and embed it in the markdown document.
+Also link to any accompanying documentation.
+- Tell me what the dimensions are. How many rows, how many columns? 
+- What (if any) data is missing? How many observations?
+- What questions interest you with this data set? 
+
+### Project Pitch 1 
+
+### Project Pitch 2
+
+### Project Pitch 3
+

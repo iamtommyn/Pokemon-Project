@@ -1,0 +1,4 @@
+"0","#Gives the summary statistics of HP, Attack, Defense, Speed, and their sums"
+"0","#based on their Pokemon type"
+"0","type_summary <- aggregate(Total ~ Type.1, data = data, summary)"
+"0","print(type_summary)"

@@ -1,0 +1,4 @@
+"0","residuals_height <- residuals(model_height)"
+"0",""
+"0","hist(residuals_height, main = ""Histogram of Residuals"", xlab = ""Residuals"", "
+"0","     col = ""blue"")"

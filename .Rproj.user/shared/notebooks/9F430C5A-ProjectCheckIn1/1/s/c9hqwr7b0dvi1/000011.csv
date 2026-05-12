@@ -1,0 +1,1 @@
+"0","plot(h2, col = ""blue"", xlim = c(0, 200), xlab = ""Attack"", main = ""Water-Type Attack"")"

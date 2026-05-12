@@ -1,0 +1,181 @@
+---
+title: "Project Check in 1"
+output: pdf_document
+date: "2024-10-03"
+---
+
+Below you will find the template for Project Check in 1. Each group 
+member should submit a project check in document. Work with your team 
+to ensure you limit duplicated work. The example code below is 
+instructional and should not appear in your submission. Please do 
+feel free to adapt it to your own dataset. 
+
+1. ***If your dataset has changed*** from what you submitted for 
+Project Check in 0, please record: 
+
+- number of observations (rows)
+- number of variables (columns)
+- number of missing values
+- names of particular columns of interest (if there are too many to 
+print all of them!)
+- data source and links to any accompanying documentation 
+
+```{r}
+data <- read.csv("pokemon.csv")
+nrow(data)
+ncol(data)
+sum(is.na(iris)) #no missing values
+table(data$Type.1) #shows the amount of Pokemon per type
+```
+
+2. Show summary statistics for the five variables of the most interest. 
+
+```{r}
+selected_vars <- data[, c("Total", "HP", "Attack", "Defense", "Speed")]
+
+summary(selected_vars)
+```
+
+3. Show another set of summary statistics by filtering on a column of interest. 
+
+```{r}
+#Gives the summary statistics of HP, Attack, Defense, Speed, and their sums
+#based on their Pokemon type
+type_summary <- aggregate(Total ~ Type.1, data = data, summary)
+print(type_summary)
+
+summary(type_summary)
+
+type_mean <- aggregate(cbind(Total, HP, Attack, Defense, Speed) ~ Type.1, 
+                       data = data, mean)
+print(type_mean)
+
+
+```
+
+
+4. Visualize the distribution of at least three variables. 
+I expect plots to have sensible, nice-looking labels.
+
+```{r eval = FALSE}
+# Create histograms for Attack stat based on Pokemon type
+h1 <- hist(data$Attack[data$Type.1 == "Fire"], breaks = 10, plot = FALSE)
+h2 <- hist(data$Attack[data$Type.1 == "Water"], breaks = 10, plot = FALSE)
+h3 <- hist(data$Attack[data$Type.1 == "Grass"], breaks = 10, plot = FALSE)
+
+par(mfrow = c(1,3))
+
+plot(h1, col = "red", xlim = c(0, 200), xlab = "Attack", 
+     main = "Fire-Type Attack")
+plot(h2, col = "blue", xlim = c(0, 200), xlab = "Attack", 
+     main = "Water-Type Attack")
+plot(h3, col = "green", xlim = c(0, 200), xlab = "Attack", 
+     main = "Grass-Type Attack")
+
+```
+
+```{r}
+h1 <- hist(data$Attack[data$Type.1 == "Fire"], breaks = 10, plot = FALSE)
+h2 <- hist(data$Attack[data$Type.1 == "Water"], breaks = 10, plot = FALSE)
+h3 <- hist(data$Attack[data$Type.1 == "Grass"], breaks = 10, plot = FALSE)
+
+plot(h1, col = "red", xlim = c(0, 200), xlab = "Attack", main = NULL)
+plot(h2, col = "blue", add = TRUE)
+plot(h3, col = "green", add = TRUE)
+
+title("Distribution of Attack by Pokémon Type")
+legend("topright", c("Fire", "Water", "Grass"), 
+       fill = c("red", "blue", "green"), title = "Type")
+
+```
+
+
+Where appropriate, this can be a series of boxplots, for ex: 
+```{r}
+#This is a box plot on the distribution of attack by Pokemon Type
+boxplot(Attack ~ Type.1, data = data,
+        xlab = "Type", 
+        ylab = "Attack", 
+        main = "Distribution of Attack by Pokémon Type", 
+        las = 2,   # Rotates x-axis labels vertically
+        cex.axis = 0.8,  # Reduces font size
+        col = rainbow(18))
+
+```
+
+3. Show three scatterplots that show the relationship between variables. 
+```{r}
+library(ggplot2)
+
+#This is a scatter plot of Attack vs. Defense
+ggplot(data, aes(x = Attack, y = Defense, color = Type.1)) +
+  geom_point() +
+  labs(title = "Attack vs. Defense by Type",
+       x = "Attack",
+       y = "Defense",
+       color = "Pokemon Type") +  # Legend title
+  theme_minimal() +
+  theme(legend.title = element_text(size = 12),
+        legend.text = element_text(size = 10)) +
+  guides(color = guide_legend(ncol = 2))  # Set legend to 2 columns
+
+#This is a scatter plot of the total stats of Pokemon vs. Generations
+ggplot(data, aes(x = Generation, y = Total, color = Type.1)) +
+  geom_jitter(alpha = 0.5) +
+  labs(title = "Total Stats Across Generations",
+       x = "Generation",
+       y = "Total Stats",
+       color = "Pokemon Type") +
+  theme_minimal() +
+  theme(legend.title = element_text(size = 12),
+        legend.text = element_text(size = 10)) +
+  guides(color = guide_legend(ncol = 2))  # Set legend to 2 columns
+
+#This is a scatter plot of Speed vs. Hp of Pokemon based on whether
+#or not they are of legendary status
+ggplot(data, aes(x = Speed, y = HP, color = Legendary)) +
+  geom_point(alpha = 0.7) +
+  labs(title = "Speed vs. HP (Legendary vs. Non-Legendary)",
+       x = "Speed",
+       y = "HP") +
+  scale_color_manual(values = c("blue", "red")) +
+  theme_minimal()
+
+```
+
+4. Write a few sentences about the observations you see in the above plots. 
+Provide any context where necessary. 
+```{r}
+#For the first plot, there is a positive correlation between Attack and Defense,
+#meaning Pokemon with higher Attack generally tend to have higher Defense.
+#However, the spread suggests significant variation between Pokemon types.
+#Most Pokemon are clustered around the lower range (Attack < 100, 
+#Defense < 100).
+#This suggests that a majority of Pokemon have balanced or low stats, 
+#possibly representing early-stage or non-legendary Pokemon.
+#In terms of outliers, some Pokemon have very high Attack (>150) but 
+#still relatively low Defense.
+#Other Pokemon have very high Defense (>150) but 
+#moderate Attack, possibly representing **defensive tank Pokemon
+
+#For the second plot, Pokemon total stats range from around 200 to 
+#over 800 across all generations. There is a large cluster around 400-600 
+#total stats, suggesting most Pokemon fall within this range.
+#Pokemon are color-coded by type, allowing for insights into which types 
+#are more prevalent in certain stat ranges. Dragon-type Pokemon (gold color) 
+#appear frequently in the higher stat ranges, aligning with their 
+#reputation as strong Pokemon. The distribution of total stats is 
+#relatively consistent across all generations so there isn't really a clear
+#trend
+
+#For the third plot, the blue dots (False, non-Legendary Pokemon) dominate 
+#the plot, suggesting that the vast majority of Pokemon are non-Legendary.
+#While non-Legendary Pokemon cover a broad range of HP values, many Legendary 
+#Pokemon (red dots) are concentrated in the higher HP range (above 100 HP).
+#Some Legendary Pokemon exceed 200 HP, which is rare among 
+#non-Legendary Pokemon. Legendary Pokemon are found at both low and 
+#high Speed values, meaning high Speed is not necessarily a defining trait of 
+#Legendary Pokemon. However, a few of the fastest Pokemon (Speed > 120) are 
+#Legendary, confirming that some of the fastest Pokemon belong to this category.
+```
+
